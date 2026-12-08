@@ -62,6 +62,8 @@ def build_home():
         order = deck["order"]
         secs = sorted((order.index(v["start"]) + 1, v["description"]) for v in deck["sections"].values()
                       if v["start"] in order and v["start"] != "capa")
+        if day == "dia-02":  # na abertura, o Dia 2 segue o padrão "Bloco N" do Dia 1
+            secs = [(i, d.replace("Módulo 3:", "Bloco 1:").replace("Módulo 4:", "Bloco 2:")) for i, d in secs]
         items = "".join(f'<li><a href="{day}/#{i}"><span>slide {i}</span>{html.escape(d)}</a></li>' for i, d in secs)
         page = page.replace("%%N" + n + "%%", str(len(order))).replace("%%S" + n + "%%", items)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
