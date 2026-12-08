@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criptoativos: Fundamentos Tecnológicos, Regulação e Persecução Penal · TJAC/ESJUD</title>
+<meta name="description" content="Material do curso Criptoativos: Fundamentos Tecnológicos, Regulação e Persecução Penal, oferecido pela ESJUD ao Tribunal de Justiça do Estado do Acre.">
+<link rel="icon" href="assets/logo-esjud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#193658; --paper:#F7F5F0; --card:#FCFBF8; --line:#E2DDD2; --ink:#3B4250; --gold:#A88529; --gold-light:#D9BC6A; --wine:#A01128; --muted:#6A6F78; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.5 Montserrat, Arial, sans-serif; }
+.strip { display: flex; height: 10px; }
+.strip i { display: block; } .strip .a { flex: 60; background: var(--navy); } .strip .b { flex: 22; background: var(--gold); } .strip .c { flex: 18; background: var(--wine); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+header { padding: 44px 0 40px; }
+.logos { display: flex; align-items: center; gap: 28px; margin-bottom: 44px; }
+.logos img.tjac { height: 64px; width: auto; }
+.logos img.esjud { height: 74px; width: auto; }
+.logos .sep { width: 2px; height: 70px; background: var(--line); }
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 1.5px; color: var(--wine); text-transform: uppercase; }
+h1 { font: 600 clamp(48px, 8vw, 88px)/1 'EB Garamond', Georgia, serif; color: var(--navy); margin-top: 12px; }
+.sub { font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; color: var(--ink); margin-top: 10px; max-width: 760px; line-height: 1.3; }
+.rule { display: flex; width: 160px; height: 6px; margin: 26px 0 28px; }
+.rule i { display: block; } .rule .a { width: 88px; background: var(--navy); } .rule .b { width: 40px; background: var(--gold); } .rule .c { width: 32px; background: var(--wine); }
+.profs { display: flex; flex-wrap: wrap; gap: 20px 48px; }
+.prof { border-left: 4px solid var(--gold); padding-left: 16px; }
+.prof b { display: block; font-size: 19px; color: var(--navy); }
+.prof span { font-size: 15px; color: var(--muted); }
+main { padding: 40px 0 56px; }
+.days { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.day { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-top: 10px solid var(--navy); border-radius: 8px; padding: 30px 32px 28px; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.day.d2 { border-top-color: var(--wine); }
+.day:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(25,54,88,.14); }
+.day .tag { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #7A6119; text-transform: uppercase; }
+.day h2 { font: 600 44px/1.05 'EB Garamond', Georgia, serif; color: var(--navy); margin: 6px 0 8px; }
+.day p.lead { font-size: 17px; color: var(--ink); margin-bottom: 18px; }
+.day ol { list-style: none; padding: 0; border-top: 1px solid var(--line); margin-bottom: 22px; }
+.day li { border-bottom: 1px solid var(--line); }
+.day li a { display: flex; gap: 14px; padding: 10px 2px; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.35; }
+.day li a:hover { color: var(--navy); background: #F3EFE5; }
+.day li a span { flex: 0 0 66px; white-space: nowrap; font-weight: 700; color: var(--muted); font-size: 13px; padding-top: 2px; }
+.day .go { margin-top: auto; align-self: flex-start; background: var(--navy); color: var(--paper); font-weight: 600; padding: 12px 24px; border-radius: 999px; text-decoration: none; }
+.day.d2 .go { background: var(--wine); }
+.day .go:hover { filter: brightness(1.15); }
+.lab { margin-top: 28px; display: flex; align-items: center; gap: 28px; background: var(--navy); color: var(--paper); border-left: 12px solid var(--gold); border-radius: 8px; padding: 28px 32px; text-decoration: none; }
+.lab:hover { filter: brightness(1.08); }
+.lab .t { flex: 1; }
+.lab .tag { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold-light); text-transform: uppercase; }
+.lab h3 { font: 600 34px/1.1 'EB Garamond', Georgia, serif; margin: 4px 0 6px; }
+.lab p { font-size: 16px; color: #D9DFE8; }
+.lab .go { flex: 0 0 auto; background: var(--gold); color: #fff; font-weight: 700; padding: 12px 24px; border-radius: 999px; }
+.tips { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
+.tips b { color: var(--navy); }
+footer { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 13px; color: var(--muted); }
+@media (max-width: 820px) { .days { grid-template-columns: 1fr; } .lab { flex-direction: column; align-items: flex-start; } .logos img.tjac { height: 48px; } .logos img.esjud { height: 56px; } }
+</style>
+</head>
+<body>
+<div class="strip"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+<header class="wrap">
+  <div class="logos">
+    <img class="tjac" src="assets/logo-tjac.svg" alt="Poder Judiciário do Estado do Acre">
+    <span class="sep"></span>
+    <img class="esjud" src="assets/logo-esjud.png" alt="ESJUD, Escola do Poder Judiciário do Acre">
+  </div>
+  <p class="eyebrow">Curso · ESJUD · Tribunal de Justiça do Estado do Acre</p>
+  <h1>Criptoativos</h1>
+  <p class="sub">Fundamentos Tecnológicos, Regulação e Persecução Penal</p>
+  <div class="rule"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+  <div class="profs">
+    <div class="prof"><b>Lister Caldas Braga Filho</b><span>Promotor de Justiça no Estado de São Paulo</span></div>
+    <div class="prof"><b>Vytautas F S Zumas</b><span>Delegado de Polícia Civil no Estado de Goiás</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="days">
+    <div class="day">
+      <p class="tag">Dia 01 · 126 slides</p>
+      <h2>Entendendo a tecnologia</h2>
+      <p class="lead">Do dinheiro como registro à blockchain, chaves, carteiras, exchanges, stablecoins e DeFi.</p>
+      <ol><li><a href="dia-01/#2"><span>slide 2</span>Abertura: quem somos, CyberGaeco, provocação, nossos casos e panorama</a></li><li><a href="dia-01/#23"><span>slide 23</span>Bloco 1: por que o tema chega ao Judiciário, dinheiro como registro, gasto duplo, origem do Bitcoin e glossário</a></li><li><a href="dia-01/#35"><span>slide 35</span>Bloco 2: blockchain sem matemática, hash, chaves, consenso, transações e taxonomia</a></li><li><a href="dia-01/#75"><span>slide 75</span>Bloco 3: carteiras, custódia, exchanges, P2P e OTC</a></li><li><a href="dia-01/#98"><span>slide 98</span>Bloco 4: smart contracts, tokens, stablecoins, DeFi e fecho do dia</a></li></ol>
+      <a class="go" href="dia-01/">Abrir os slides do Dia 01 →</a>
+    </div>
+    <div class="day d2">
+      <p class="tag">Dia 02 · 121 slides</p>
+      <h2>Direito e investigação</h2>
+      <p class="lead">Lei 14.478/2022 e regulação, criptolavagem, crimes, rastreio, diligências, custódia e o caso Kirvem.</p>
+      <ol><li><a href="dia-02/#11"><span>slide 11</span>Módulo 3: Lei 14.478/2022, regulação do BC, PLD, tributação e repercussões penais</a></li><li><a href="dia-02/#49"><span>slide 49</span>Criptolavagem e compliance: técnicas, GAFI (julho/2026), deveres e omissão</a></li><li><a href="dia-02/#63"><span>slide 63</span>Módulo 4: tipologias, competência, análise de blockchain, diligências, custódia e destinação</a></li><li><a href="dia-02/#98"><span>slide 98</span>Exercício rápido: do golpe ao congelamento</a></li><li><a href="dia-02/#102"><span>slide 102</span>Estudo de caso: Operação Kirvem e encerramento</a></li></ol>
+      <a class="go" href="dia-02/">Abrir os slides do Dia 02 →</a>
+    </div>
+  </div>
+  <a class="lab" href="laboratorio-troco/">
+    <div class="t">
+      <p class="tag">Exercício interativo · Dia 01</p>
+      <h3>Laboratório do troco</h3>
+      <p>Dez transações de bitcoin no formato de um explorador de blocos: aponte qual saída é o troco e veja a resposta com a justificativa.</p>
+    </div>
+    <span class="go">Fazer o exercício →</span>
+  </a>
+  <p class="tips"><b>Nos slides:</b> setas do teclado, espaço ou clique avançam · <b>F</b> tela cheia · <b>N</b> notas · os vídeos começam no clique.</p>
+</main>
+<footer class="wrap">Material de apoio do curso. ESJUD · Escola do Poder Judiciário do Acre.</footer>
+</body>
+</html>

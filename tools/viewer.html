@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+%%FONTS%%
+<style>
+/* ---- Base do visualizador (equivale ao do editor de slides) ---- */
+html, body { margin: 0; height: 100%; background: #0E1E33; overflow: hidden; }
+#stage * { margin: 0 }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; font: 32px/1.2 sans-serif; background: #F7F5F0; box-shadow: 0 0 60px rgba(0,0,0,.45); }
+#stage > section { position: absolute; inset: 0; width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; isolation: isolate; }
+#stage > section:not(.active) { display: none !important; }
+#stage > section.active[data-transition] { animation: v-fade 350ms ease both; }
+@keyframes v-fade { from { opacity: 0 } to { opacity: 1 } }
+#stage section[hidden], #stage aside, #stage noscript { display: none !important }
+#stage h1 { font-size: 96px; font-weight: 600 }
+#stage h2 { font-size: 64px; font-weight: 600 }
+#stage h3 { font-size: 44px; font-weight: 600 }
+#stage p, #stage li, #stage h1, #stage h2, #stage h3, #stage td, #stage th { overflow-wrap: break-word; text-wrap: pretty }
+#stage table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+#stage th, #stage td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+#stage x-shape, #stage x-icon, #stage x-embed { display: block }
+#stage [style*="zoom"] { zoom: 1 !important; }
+#stage section[data-flat] * { box-sizing: border-box; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+x-shape[kind="arrow-left"]  { clip-path: polygon(100% 30%, 40% 30%, 40% 0, 0 50%, 40% 100%, 40% 70%, 100% 70%); }
+x-shape[kind="arrow-down"]  { clip-path: polygon(30% 0, 70% 0, 70% 60%, 100% 60%, 50% 100%, 0 60%, 30% 60%); }
+x-shape[kind="arrow-up"]    { clip-path: polygon(30% 100%, 70% 100%, 70% 40%, 100% 40%, 50% 0, 0 40%, 30% 40%); }
+x-shape[kind="ellipse"]     { border-radius: 50%; }
+x-shape[kind="diamond"]     { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+#stage a { cursor: pointer; text-decoration: underline; text-underline-offset: 6px; }
+#stage video { background: #000; cursor: pointer; }
+#stage .v-play { position: absolute; width: 140px; height: 140px; border-radius: 50%; background: rgba(25,54,88,.85); border: 4px solid #D9BC6A; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 5; }
+#stage .v-play::after { content: ''; margin-left: 12px; border-left: 52px solid #F7F5F0; border-top: 32px solid transparent; border-bottom: 32px solid transparent; }
+
+/* ---- Barra de controles ---- */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: linear-gradient(transparent, rgba(8,18,32,.85)); font: 600 14px/1 Montserrat, Arial, sans-serif; color: #F7F5F0; opacity: 0; transition: opacity .3s; z-index: 10; }
+body.ui #bar, #bar:hover { opacity: 1; }
+#bar button, #bar a { font: inherit; color: inherit; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 6px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+#bar button:hover, #bar a:hover { background: rgba(255,255,255,.25); }
+#bar .sp { flex: 1; }
+#count { min-width: 80px; text-align: center; }
+#prog { position: fixed; left: 0; bottom: 0; height: 4px; background: #A88529; z-index: 11; transition: width .25s; }
+#notes { position: fixed; left: 16px; right: 16px; bottom: 64px; max-height: 30vh; overflow: auto; background: rgba(247,245,240,.97); color: #193658; border-left: 8px solid #A88529; border-radius: 6px; padding: 14px 18px; font: 500 17px/1.45 Montserrat, Arial, sans-serif; display: none; z-index: 12; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+body.notes #notes { display: block; }
+#help { position: fixed; top: 16px; right: 16px; background: rgba(8,18,32,.9); color: #F7F5F0; font: 500 14px/1.6 Montserrat, Arial, sans-serif; padding: 14px 18px; border-radius: 8px; display: none; z-index: 12; }
+body.help #help { display: block; }
+#help b { color: #D9BC6A; }
+</style>
+<style>
+/* ---- deck.css do curso ---- */
+%%DECKCSS%%
+</style>
+</head>
+<body class="ui">
+<div id="stage">
+%%SLIDES%%
+</div>
+<div id="notes"></div>
+<div id="help"><b>→ / espaço / clique</b> avança · <b>←</b> volta<br><b>F</b> tela cheia · <b>N</b> notas do professor<br><b>Home / End</b> primeiro / último slide</div>
+<div id="prog"></div>
+<div id="bar">
+  <a href="../" title="Página inicial do curso">⌂ Início</a>
+  <button id="bPrev" title="Anterior (←)">◀</button>
+  <span id="count"></span>
+  <button id="bNext" title="Próximo (→)">▶</button>
+  <span class="sp"></span>
+  <button id="bNotes" title="Notas do professor (N)">Notas</button>
+  <button id="bHelp" title="Atalhos">?</button>
+  <button id="bFull" title="Tela cheia (F)">⛶ Tela cheia</button>
+</div>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
+  var idx = 0, step = 0;
+
+  // Ajustes que o editor faz ao desenhar: fundo atrás do conteúdo e flex encolhível
+  slides.forEach(function (s) {
+    s.classList.add('active');
+    var kids = Array.prototype.slice.call(s.children);
+    for (var i = 0; i < kids.length; i++) {
+      var k = kids[i]; if (k.tagName === 'ASIDE') continue;
+      var cs = getComputedStyle(k);
+      if (cs.position !== 'absolute' && cs.position !== 'fixed') break;
+      if (cs.zIndex === 'auto') k.style.zIndex = '-1';
+    }
+    s.querySelectorAll('*').forEach(function (el) {
+      var cs = getComputedStyle(el);
+      if (parseFloat(cs.flexGrow) > 0 && el.parentElement) {
+        var p = getComputedStyle(el.parentElement);
+        if (p.display.indexOf('flex') >= 0 && p.flexDirection.indexOf('column') === 0 && cs.minHeight === 'auto') el.style.minHeight = '0';
+      }
+    });
+    s.classList.remove('active');
+  });
+
+  // Vídeos: a imagem de capa vira <video>, que começa no clique
+  stage.querySelectorAll('img[data-video]').forEach(function (img) {
+    var v = document.createElement('video');
+    v.src = img.getAttribute('data-video');
+    v.poster = img.getAttribute('src');
+    v.setAttribute('playsinline', '');
+    v.preload = 'none';
+    v.className = img.className;
+    v.style.cssText = img.style.cssText;
+    if (img.id) v.id = img.id;
+    if (img.getAttribute('data-video-loop') === 'on') v.loop = true;
+    if (img.getAttribute('data-video-sound') === 'off') v.muted = true;
+    v.title = 'Clique para tocar ou pausar';
+    var btn = document.createElement('div');
+    btn.className = 'v-play';
+    img.parentNode.replaceChild(v, img);
+    v.parentNode.appendChild(btn);
+    function place() {
+      var sec = v.closest('section'), k = stage.getBoundingClientRect().width / 1920;
+      var r = v.getBoundingClientRect(), q = sec.getBoundingClientRect();
+      btn.style.left = ((r.left - q.left + r.width / 2) / k - 70) + 'px';
+      btn.style.top = ((r.top - q.top + r.height / 2) / k - 70) + 'px';
+    }
+    v._place = place;
+    function toggle(e) { e.stopPropagation(); if (v.paused) { v.controls = true; v.play(); } else v.pause(); }
+    v.addEventListener('click', toggle);
+    btn.addEventListener('click', toggle);
+    v.addEventListener('play', function () { btn.style.display = 'none'; });
+    v.addEventListener('pause', function () { btn.style.display = ''; });
+  });
+
+  // Links abrem em nova aba (o exercício do troco inclusive), sem avançar o slide
+  stage.querySelectorAll('a[href]').forEach(function (a) {
+    a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+
+  // Passos de clique: data-fragment-index primeiro (menor antes), depois a ordem do arquivo
+  function groups(s) {
+    var fr = Array.prototype.slice.call(s.querySelectorAll('.fragment'));
+    var withIdx = {}, keys = [], rest = [];
+    fr.forEach(function (el) {
+      var k = el.getAttribute('data-fragment-index');
+      if (k !== null && k !== '') { k = parseFloat(k); if (!withIdx[k]) { withIdx[k] = []; keys.push(k); } withIdx[k].push(el); }
+      else rest.push([el]);
+    });
+    keys.sort(function (a, b) { return a - b; });
+    return keys.map(function (k) { return withIdx[k]; }).concat(rest);
+  }
+  var steps = slides.map(groups);
+
+  function applyStep() {
+    var g = steps[idx];
+    g.forEach(function (els, i) {
+      els.forEach(function (el) {
+        el.classList.toggle('visible', i < step);
+        el.classList.toggle('current-fragment', i === step - 1);
+      });
+    });
+  }
+
+  function show(n, atEnd) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    var old = slides[idx];
+    if (old) old.querySelectorAll('video').forEach(function (v) { v.pause(); });
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === n); });
+    idx = n; step = atEnd ? steps[n].length : 0;
+    applyStep();
+    var s = slides[n];
+    s.querySelectorAll('svg').forEach(function (svg) {
+      if (svg.setCurrentTime) { try { svg.setCurrentTime(0); svg.unpauseAnimations(); } catch (e) {} }
+    });
+    s.querySelectorAll('video').forEach(function (v) { if (v._place) v._place(); });
+    var aside = s.querySelector('aside');
+    document.getElementById('notes').textContent = aside ? aside.textContent.trim() : '(sem notas neste slide)';
+    document.getElementById('count').textContent = (n + 1) + ' / ' + slides.length;
+    document.getElementById('prog').style.width = ((n + 1) / slides.length * 100) + '%';
+    if (location.hash !== '#' + (n + 1)) history.replaceState(null, '', '#' + (n + 1));
+  }
+  function next() { if (step < steps[idx].length) { step++; applyStep(); } else if (idx < slides.length - 1) show(idx + 1); }
+  function prev() { if (step > 0) { step--; applyStep(); } else if (idx > 0) show(idx - 1, true); }
+
+  function fit() {
+    var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    stage.style.transformOrigin = 'center center';
+  }
+  window.addEventListener('resize', function () { fit(); stage.querySelectorAll('section.active video').forEach(function (v) { v._place && v._place(); }); }); fit();
+
+  function full() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    else document.exitFullscreen && document.exitFullscreen();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(slides.length - 1, true);
+    else if (k === 'f' || k === 'F') full();
+    else if (k === 'n' || k === 'N') document.body.classList.toggle('notes');
+    else if (k === '?') document.body.classList.toggle('help');
+  });
+  stage.addEventListener('click', function (e) {
+    var r = stage.getBoundingClientRect();
+    if (e.clientX < r.left + r.width / 4) prev(); else next();
+  });
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) next(); else prev(); }
+  });
+  document.getElementById('bPrev').onclick = prev;
+  document.getElementById('bNext').onclick = next;
+  document.getElementById('bFull').onclick = full;
+  document.getElementById('bNotes').onclick = function () { document.body.classList.toggle('notes'); };
+  document.getElementById('bHelp').onclick = function () { document.body.classList.toggle('help'); };
+  var hideT;
+  document.addEventListener('mousemove', function () { document.body.classList.add('ui'); clearTimeout(hideT); hideT = setTimeout(function () { document.body.classList.remove('ui'); }, 2500); });
+  hideT = setTimeout(function () { document.body.classList.remove('ui'); }, 3000);
+
+  window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== idx) show(n - 1); });
+  var start = parseInt(location.hash.slice(1), 10);
+  show(start ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>

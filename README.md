@@ -1,2 +1,27 @@
-# curso-tjac
-Criptoativos: Fundamentos Tecnológicos, Regulação e Persecução Penal (TJAC/ESJUD)
+# Criptoativos: Fundamentos Tecnológicos, Regulação e Persecução Penal
+
+Material do curso oferecido pela ESJUD ao Tribunal de Justiça do Estado do Acre.
+Professores: Lister Caldas Braga Filho (Promotor de Justiça, SP) e Vytautas F S Zumas (Delegado de Polícia Civil, GO).
+
+Site: https://vytautaszumas.github.io/curso-tjac/
+
+| Página | Conteúdo |
+|---|---|
+| `index.html` | Página de abertura, com links para os dois dias e o exercício |
+| `dia-01/` | Slides do Dia 01 (tecnologia) |
+| `dia-02/` | Slides do Dia 02 (direito e investigação) |
+| `laboratorio-troco/` | Exercício interativo Laboratório do troco (link no slide "Laboratório do troco" do Dia 01) |
+
+## Como apresentar
+
+Setas do teclado, espaço ou clique avançam (clique no quarto esquerdo volta). **F** tela cheia, **N** notas do professor, **Home/End** primeiro e último slide. O endereço `dia-01/#70` abre direto no slide 70. Os vídeos começam no clique.
+
+## Como atualizar
+
+Os slides são editados nos artefatos do Claude. Para trazer uma versão nova:
+
+1. Copiar `deck.json`, `deck.css` e `slides/*.html` do artefato para `src/dia-0N/`.
+2. Baixar para `dia-0N/assets/` as imagens e vídeos novos (`/_blob/<id>` vira `assets/<id>.<ext>`).
+3. Rodar `python3 tools/build.py`, que remonta `dia-01/index.html`, `dia-02/index.html` e a página de abertura.
+
+O visualizador fica em `tools/viewer.html` e a página de abertura em `tools/home.html`.

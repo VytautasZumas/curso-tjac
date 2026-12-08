@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório do troco</title>
+<meta name="claude:search" content="Exercício interativo de análise de transações de bitcoin: o aluno vê uma transação no estilo de um explorador de blocos, clica na saída que acredita ser o troco e recebe a resposta com a justificativa. Dez casos cobrem seis pistas de identificação de troco e duas armadilhas, com placar e guia de referência. Parece um explorador de blocos didático, em azul, dourado e vinho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala de aula séria, investigativa, sem enfeite
+   IDEA: um explorador de blocos de treino, com a ficha da transação como num laudo
+   PICTURE: a transação aberta, entradas à esquerda e saídas clicáveis à direita
+   COLOUR and TYPE: navy ESJUD, dourado e vinho sobre papel; EB Garamond, Montserrat, JetBrains Mono
+   LAYOUT: faixa navy com placar, caso à esquerda, guia das pistas à direita, empilha no celular */
+:root{color-scheme:light;--navy:#193658;--gold:#A88529;--goldbg:#FBF6E8;--wine:#A01128;--winebg:#FBF0F1;--paper:#F7F5F0;--card:#FCFBF8;--line:#E2DDD2;--ink:#3B4250;--muted:#6A6F78;--ok:#1F6B4A;--okbg:#EAF4EE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'EB Garamond',Georgia,serif;color:var(--navy);margin:0;line-height:1.08;text-wrap:balance}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+.top{background:var(--navy);color:var(--paper);padding:clamp(22px,3vw,40px) max(5vw,16px) 22px;border-bottom:8px solid var(--gold)}
+.top .wrap{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.top h1{color:var(--paper);font-size:clamp(34px,4.4vw,52px)}
+.top p{margin:6px 0 0;color:#C9D3E0;max-width:62ch}
+.score{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid #5D7290;background:transparent;color:#C9D3E0;font:600 13px Montserrat;cursor:pointer;display:grid;place-items:center}
+.dot.cur{border-color:var(--gold);color:var(--paper)}
+.dot.right{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.dot.wrong{background:var(--wine);border-color:var(--wine);color:var(--paper)}
+.pts{font-weight:700;font-size:18px;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.kicker{font-weight:700;color:var(--wine);font-size:15px}
+.case-head h2{font-size:clamp(28px,3vw,38px);margin-top:4px}
+.story{margin:10px 0 18px;font-size:17px;max-width:70ch}
+.tx{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(25,54,88,.08)}
+.txbar{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.txbar b{color:var(--navy);font-weight:600}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.15fr);gap:14px;padding:18px}
+.col h3{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.io{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.io .a{font-size:15px;color:var(--navy);font-weight:600;overflow-wrap:anywhere}
+.io .row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#EEF1F5;color:var(--navy);white-space:nowrap}
+.tag.t-bc1p{background:#E9E4F2;color:#4A3A72}.tag.t-3{background:#F3E9DA;color:#7A4E12}.tag.t-1{background:#E4E7EA;color:#3B4250}
+.val{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--navy);white-space:nowrap}
+.fiat{font-size:13px;color:var(--muted);white-space:nowrap}
+.note{font-size:13px;color:var(--ink);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.arrow{display:grid;place-items:center}
+.arrow svg{width:44px;height:44px}
+button.out{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:#fff;transition:border-color .15s,background .15s}
+button.out:hover:not([disabled]){border-color:var(--gold);background:var(--goldbg)}
+button.out:focus-visible,.btn:focus-visible,.dot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.out[disabled]{cursor:default}
+button.out.is-change{border-color:var(--gold);background:var(--goldbg)}
+button.out.is-pay{border-color:var(--navy)}
+button.out.picked-wrong{border-color:var(--wine);background:var(--winebg)}
+.badge{display:none;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.is-change .b-change{display:inline-block;background:var(--gold);color:#fff}
+.is-pay .b-pay{display:inline-block;background:var(--navy);color:#fff}
+.is-mix .b-mix{display:inline-block;background:#5D7290;color:#fff}
+.btn{font:700 15px Montserrat,sans-serif;border-radius:999px;padding:11px 20px;min-height:44px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.btn.solid{background:var(--navy);color:var(--paper)}
+.btn[disabled]{opacity:.45;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 18px}
+.none.picked-ok{background:var(--gold);border-color:var(--gold);color:#fff}
+.none.picked-wrong{background:var(--wine);border-color:var(--wine);color:#fff}
+.hint{margin:14px 0 0;padding:12px 16px;border-left:6px solid var(--gold);background:var(--goldbg);border-radius:6px;display:none}
+.fb{margin-top:18px;border-radius:10px;padding:18px 20px;display:none}
+.fb.ok{display:block;background:var(--okbg);border:1px solid #BFDCCB}
+.fb.bad{display:block;background:var(--winebg);border:1px solid #EAC4CA}
+.fb h3{font-size:28px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--wine)}
+.fb p{margin:8px 0}
+.fb .clue{display:inline-block;font-weight:700;font-size:13px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 12px;margin:2px 6px 2px 0}
+.fb .next{margin-top:10px}
+aside .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 8px;position:sticky;top:16px}
+aside h2{font-size:28px;margin-bottom:10px}
+.clues{list-style:none;margin:0;padding:0}
+.clues li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.clues li b{display:block;color:var(--navy);font-size:15px}
+.clues li.lit b::before{content:"✓ ";color:var(--gold)}
+.clues li.trap b{color:var(--wine)}
+.end{display:none}
+.end .big{font-family:'EB Garamond',serif;font-size:clamp(56px,8vw,96px);color:var(--navy);line-height:1}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.tool a{color:var(--navy);font-weight:700}
+.tool p{margin:6px 0 0;font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside .panel{position:static}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:36px}}
+@media(prefers-reduced-motion:reduce){button.out{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Laboratório do troco</h1><p>Em cada transação, clique na saída que você acha que voltou para quem pagou. Depois veja a resposta e a pista que a revela.</p></div>
+  <div class="score"><div class="dots" id="dots"></div><div class="pts" id="pts">0 de 10</div></div>
+</div></header>
+
+<main>
+<section id="play">
+  <div class="case-head"><div><div class="kicker" id="kicker"></div><h2 id="ctitle"></h2></div><button class="btn" id="hintBtn" type="button">Mostrar dica</button></div>
+  <p class="story" id="story"></p>
+  <div class="tx">
+    <div class="txbar" id="txbar"></div>
+    <div class="flow">
+      <div class="col"><h3>Entradas (de onde sai)</h3><div id="ins"></div></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22h28" stroke="#A88529" stroke-width="4" stroke-linecap="round"/><path d="M26 12l10 10-10 10" fill="none" stroke="#A88529" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="col"><h3>Saídas (clique no troco)</h3><div id="outs"></div></div>
+    </div>
+    <div class="actions"><button class="btn none" id="noneBtn" type="button">Não há troco ou não dá para afirmar</button></div>
+  </div>
+  <p class="hint" id="hint"></p>
+  <div class="fb" id="fb"></div>
+</section>
+
+<section id="end" class="end">
+  <div class="kicker">Resultado</div>
+  <div class="big" id="final"></div>
+  <p class="story">Nenhuma pista é prova sozinha. No relatório, aponte o troco como <b>provável</b>, diga quais pistas concordam e confirme com outros dados: gasto conjunto posterior, informações da exchange, impressão digital da carteira.</p>
+  <h2 style="font-size:34px;margin-top:26px">Para ir além: impressão digital da carteira</h2>
+  <p class="story">Cada programa de carteira deixa marcas na transação (versão, nLockTime, RBF, ordem das saídas, tipo de assinatura). O troco volta para a mesma carteira e, quando é gasto, repete essas marcas. Ferramentas que ajudam a enxergá-las:</p>
+  <div class="tools">
+    <div class="tool"><a href="https://am-i.exposed">am-i.exposed</a><p>Gratuita, roda no navegador, código aberto. Cole o hash da transação: aponta troco provável, reuso, CoinJoin e impressão digital da carteira.</p></div>
+    <div class="tool"><a href="https://blockchair.com/bitcoin">Blockchair</a><p>Explorador com o “Privacy-o-meter” na página de cada transação, que lista as heurísticas que vazam informação.</p></div>
+    <div class="tool"><a href="https://mempool.space">mempool.space</a> e <a href="https://blockstream.info">blockstream.info</a><p>Mostram nos detalhes da transação a versão, o nLockTime, o nSequence (RBF) e os tipos de script, para a comparação manual.</p></div>
+    <div class="tool"><b style="color:var(--navy)">Sparrow Wallet</b><p>Programa de carteira que abre qualquer transação e mostra todos os campos brutos. Bom para turmas avançadas.</p></div>
+  </div>
+  <p class="small">OXT.me e KYCP.org, muito usados para isso, estão fora do ar desde abril de 2024.</p>
+  <p><button class="btn solid" id="restart" type="button">Recomeçar</button></p>
+</section>
+
+<aside><div class="panel">
+  <h2>As pistas</h2>
+  <ul class="clues" id="clues"></ul>
+  <p class="small">Transações simuladas para fins didáticos, no formato de um explorador real. Cotação usada: 1 BTC = R$ 520.000.</p>
+</div></aside>
+</main>
+<footer><p class="small">Criptoativos: Fundamentos Tecnológicos, Regulação e Persecução Penal · TJAC · ESJUD · Dia 1</p></footer>
+
+<script>
+{
+const RATE=520000;
+const TYPES={bc1q:'SegWit · bc1q',bc1p:'Taproot · bc1p','3':'P2SH · 3…','1':'Legado · 1…'};
+const CLUES=[
+ {id:'tipo',t:'1. Mesmo tipo de endereço',d:'O troco costuma ter o mesmo formato das entradas.'},
+ {id:'redondo',t:'2. Valor redondo × quebrado',d:'Paga-se valor redondo, em BTC ou em reais. O troco é o resto “quebrado”.'},
+ {id:'otimo',t:'3. Troco menor que as entradas',d:'Se uma entrada seria desnecessária, a saída maior não é troco.'},
+ {id:'novo',t:'4. Endereço novo × já usado',d:'O troco vai para um endereço inédito; o pagamento, muitas vezes, para um endereço conhecido.'},
+ {id:'mesmo',t:'5. Volta ao mesmo endereço',d:'Se uma saída repete um endereço da entrada, é o troco.'},
+ {id:'conhecido',t:'6. Destino identificado',d:'Se uma saída tem dono conhecido (exchange, serviço), a outra é o troco.'},
+ {id:'coinjoin',t:'Armadilha: CoinJoin',d:'Saídas iguais de várias pessoas: não dá para dizer qual é de quem.',trap:1},
+ {id:'semtroco',t:'Armadilha: sem troco',d:'Uma saída só: carteira esvaziada ou pagamento exato.',trap:1}
+];
+const C=[
+ {clue:'tipo',title:'O formato denuncia',story:'O investigado pagou um fornecedor usando duas moedas da sua carteira. Uma das saídas voltou para ele.',hint:'Compare o formato (prefixo) de cada endereço de saída com o das entradas.',
+  tx:{id:'7c1e…a94f',date:'14/03/2026 10:42',fee:0.00035,ins:[['bc1qk7v2…3fa9','bc1q',0.02741],['bc1qp2xw…8c0d','bc1q',0.03304]],outs:[['3Kx9mQ…T7wq','3',0.04182],['bc1qd5ht…m2ue','bc1q',0.01828]]},ans:1,
+  why:'As duas entradas são <b>bc1q</b> (SegWit). Só a saída de 0,01828 BTC tem o mesmo formato; a outra é um endereço <b>3…</b>, de outro tipo de carteira. A carteira do investigado gera troco no seu próprio formato.'},
+ {clue:'redondo',title:'Meio bitcoin cravado',story:'Uma só moeda foi gasta. Uma saída é o pagamento; a outra, o que sobrou.',hint:'Olhe as casas decimais. Quem paga escolhe um valor; quem recebe o resto não escolhe nada.',
+  tx:{id:'b03d…12e7',date:'02/05/2026 18:09',fee:0.00032,ins:[['bc1qz8fk…r4nl','bc1q',0.74218]],outs:[['bc1qw3ny…k9e2','bc1q',0.24186],['bc1qa0cp…6yhv','bc1q',0.5]]},ans:0,
+  why:'O pagamento foi de exatamente <b>0,5 BTC</b>, um valor escolhido por alguém. O troco é o resto “quebrado”: 0,74218 − 0,5 − 0,00032 de taxa = <b>0,24186 BTC</b>.'},
+ {clue:'redondo',title:'Redondo, mas em reais',story:'Nenhum valor parece redondo em bitcoin. Mas o golpe cobrava valores em reais.',hint:'Veja a coluna em reais, na cotação do dia.',
+  tx:{id:'e91a…77c0',date:'21/07/2026 09:15',fee:0.00028,ins:[['bc1qf4ue…y7ss','bc1q',0.04537]],outs:[['bc1qm8rz…pp4d','bc1q',0.00961538],['bc1qh2la…0gcd','bc1q',0.03547462]]},ans:1,
+  why:'Em BTC, nenhum dos dois é redondo. Convertendo pela cotação do dia, 0,00961538 BTC dá <b>R$ 5.000,00</b> exatos: esse é o pagamento. A outra saída, R$ 18.446,80, é o troco. Sempre confira o valor na moeda local e em dólar na data.'},
+ {clue:'otimo',title:'Uma moeda sobrando',story:'Duas moedas entraram. Os dois endereços de saída são novos, do mesmo tipo, e nenhum valor é redondo.',hint:'Se o pagamento fosse a saída menor, a carteira precisaria mesmo das duas entradas?',
+  tx:{id:'4af2…c8b1',date:'09/08/2026 14:51',fee:0.00152,ins:[['bc1qm6tg…2xqa','bc1q',0.30121],['bc1qt9dd…uv5c','bc1q',0.24877]],outs:[['bc1qe7wq…h3kd','bc1q',0.19676],['bc1qj1sa…9wpf','bc1q',0.3517]]},ans:0,
+  why:'Se o pagamento fosse 0,19676 BTC, uma única entrada (0,24877 ou 0,30121) bastaria, e a outra seria desnecessária. Carteiras não fazem isso. Logo, o pagamento é <b>0,3517 BTC</b> (que exige as duas) e o troco é <b>0,19676 BTC</b>, menor que qualquer entrada.'},
+ {clue:'novo',title:'Endereço com passado',story:'Uma moeda foi gasta. O explorador mostra o histórico de cada endereço de saída.',hint:'Leia as linhas de histórico de cada saída.',
+  tx:{id:'0d6b…f3a2',date:'30/08/2026 22:03',fee:0.00029,ins:[['bc1qr2ka…ex8m','bc1q',0.01893]],outs:[['bc1qy4jm…7nzt','bc1q',0.01247,'Primeira aparição: nunca recebeu nada antes'],['bc1qc8vx…dq5w','bc1q',0.00617,'Já recebeu 1.348 transações desde 2022']]},ans:0,
+  why:'Carteiras modernas criam um endereço novo para cada troco. O endereço com <b>1.348 transações</b> é típico de depósito de exchange ou de comerciante: é o pagamento. O troco é a saída para o endereço <b>inédito</b>, mesmo sendo a maior.'},
+ {clue:'mesmo',title:'De volta para casa',story:'Uma carteira antiga, que reaproveita endereços, fez este pagamento.',hint:'Compare letra por letra os endereços de saída com o de entrada.',
+  tx:{id:'a57e…09dd',date:'03/09/2026 07:38',fee:0.00024,ins:[['bc1qv7ne…kq3m','bc1q',0.08512]],outs:[['bc1qn5fr…c2gy','bc1q',0.053],['bc1qv7ne…kq3m','bc1q',0.03188]]},ans:1,
+  why:'A saída de 0,03188 BTC volta para <b>o mesmo endereço</b> que pagou (bc1qv7ne…kq3m). É a pista mais fácil, e também a que mais ajuda o investigador: o endereço do investigado continua o mesmo.'},
+ {clue:'conhecido',title:'Etiqueta pública',story:'Um dos destinos tem etiqueta pública no explorador (como as da Arkham ou do Blockchair).',hint:'Se uma saída já tem dono conhecido, quem sobra?',
+  tx:{id:'6e0c…b2f8',date:'17/09/2026 16:20',fee:0.00035,ins:[['bc1qs3pl…w0fh','bc1q',0.21934]],outs:[['bc1qx2ue…lk7v','bc1q',0.15628,'Etiqueta: exchange (endereço de depósito de cliente)'],['bc1qu6dn…3gtr','bc1q',0.06271]]},ans:1,
+  why:'A saída de 0,15628 BTC foi para um <b>endereço de depósito de exchange</b>: é o pagamento e, para a investigação, o ponto onde se pede o KYC do cliente. A saída sem etiqueta, 0,06271 BTC, é o troco, que continua com o investigado.'},
+ {clue:'tipo',title:'Desafio: junte as pistas',story:'Agora ninguém avisa qual é a pista. Use todas que encontrar.',hint:'Teste uma por uma: tipo, valor, histórico e tamanho em relação às entradas.',
+  tx:{id:'f18b…5c3e',date:'05/10/2026 11:11',fee:0.00041,ins:[['bc1p5dzx…q8xe','bc1p',0.08217],['bc1p9kwm…nz4c','bc1p',0.05412]],outs:[['bc1qg8ty…24ru','bc1q',0.1,'Já recebeu 6 transações'],['bc1p0wcs…7hha','bc1p',0.03588,'Primeira aparição: nunca recebeu nada antes']]},ans:1,multi:['tipo','redondo','novo','otimo'],
+  why:'Quatro pistas concordam em <b>0,03588 BTC</b>: mesmo tipo das entradas (Taproot, bc1p); o pagamento é redondo (0,1 BTC); o endereço é inédito; e é menor que as duas entradas. Quando várias pistas apontam para a mesma saída, a conclusão fica forte.'},
+ {clue:'coinjoin',title:'Saídas gêmeas',story:'O investigado é o dono da entrada de 0,15003 BTC. Para onde foram os 0,1 BTC dele?',hint:'Repare nas saídas de valor idêntico. Todas as entradas são da mesma pessoa?',
+  tx:{id:'2c9d…e4a0',date:'12/10/2026 03:27',fee:0.00375,ins:[['bc1qq0hf…3m8a','bc1q',0.10342],['bc1qk2wn…v61t','bc1q',0.12877],['bc1qd9sx…la5u','bc1q',0.15003]],outs:[['bc1qz3mc…88wd','bc1q',0.1],['bc1qx7pe…r0kq','bc1q',0.1],['bc1qe5gl…yt3n','bc1q',0.1],['bc1qa4cv…6hfx','bc1q',0.02862],['bc1qp8ru…c9we','bc1q',0.04985]]},ans:'none',mix:[0,1,2],
+  why:'É um <b>CoinJoin</b>: três pessoas juntaram moedas numa só transação e saíram com valores iguais de 0,1 BTC. Não dá para dizer qual delas é do investigado, e a regra de que “todas as entradas são do mesmo dono” deixa de valer. Mas atenção: as sobras <b>não misturadas</b> (0,02862 e 0,04985) continuam rastreáveis, e 0,15003 − 0,1 − taxa ≈ 0,04985 sugere qual é a do investigado.'},
+ {clue:'semtroco',title:'Tudo de uma vez',story:'Duas moedas entraram e só uma saída aparece.',hint:'Precisa existir troco em toda transação?',
+  tx:{id:'93b7…01fa',date:'28/10/2026 20:46',fee:0.00027,ins:[['bc1qn3ae…p7ru','bc1q',0.00412],['bc1qj8ck…5yzd','bc1q',0.01103]],outs:[['bc1qr9xt…m4ke','bc1q',0.01488]]},ans:'none',
+  why:'Não há troco. Com uma saída só, ou a carteira foi <b>esvaziada</b> (“enviar tudo”), ou o pagamento coube exatamente nas moedas. Isso também informa: o investigado pode ter levado todo o saldo para outra carteira dele ou para uma exchange.'}
+];
+const $=id=>document.getElementById(id);
+const fmtB=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:8})+' BTC';
+const fmtR=v=>'≈ R$ '+(v*RATE).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+let cur=0,res=Array(C.length).fill(null),hintOn=false;
+function ioHTML(io){const [a,t,v,n]=io;return `<div class="a mono">${a}</div><div class="row"><span class="tag t-${t}">${TYPES[t]}</span><span><span class="val">${fmtB(v)}</span> <span class="fiat">${fmtR(v)}</span></span></div>${n?`<div class="note">${n}</div>`:''}`}
+function renderDots(){
+  $('dots').innerHTML=C.map((c,i)=>`<button class="dot ${i===cur?'cur':''} ${res[i]===true?'right':res[i]===false?'wrong':''}" data-i="${i}" type="button" aria-label="Caso ${i+1}">${i+1}</button>`).join('');
+  const ok=res.filter(r=>r===true).length;$('pts').textContent=`${ok} de ${C.length}`;
+  const seen=new Set();C.forEach((c,i)=>{if(res[i]!==null){seen.add(c.clue);(c.multi||[]).forEach(x=>seen.add(x))}});
+  $('clues').innerHTML=CLUES.map(k=>`<li class="${seen.has(k.id)?'lit':''} ${k.trap?'trap':''}"><b>${k.t}</b>${k.d}</li>`).join('');
+}
+function render(){
+  const c=C[cur];hintOn=false;
+  $('play').style.display='';$('end').style.display='none';
+  $('kicker').textContent=`Caso ${cur+1} de ${C.length}`;$('ctitle').textContent=c.title;$('story').textContent=c.story;
+  $('hint').textContent='Dica: '+c.hint;$('hint').style.display='none';$('hintBtn').textContent='Mostrar dica';
+  $('txbar').innerHTML=`<span>Transação <b class="mono">${c.tx.id}</b></span><span>Bloco: <b>${c.tx.date}</b></span><span>Taxa: <b class="mono">${fmtB(c.tx.fee)}</b></span><span>Simulada</span>`;
+  $('ins').innerHTML=c.tx.ins.map(io=>`<div class="io">${ioHTML(io)}</div>`).join('');
+  $('outs').innerHTML=c.tx.outs.map((io,i)=>`<button class="out" type="button" data-o="${i}">${ioHTML(io).replace('</div>',`<span class="badge b-change">troco</span><span class="badge b-pay">pagamento</span><span class="badge b-mix">CoinJoin</span></div>`)}</button>`).join('');
+  const nb=$('noneBtn');nb.className='btn none';nb.disabled=false;
+  $('fb').className='fb';$('fb').innerHTML='';
+  if(res[cur]!==null)reveal(null,true);
+  renderDots();
+}
+function reveal(pick,replay){
+  const c=C[cur];const outs=[...document.querySelectorAll('button.out')];
+  outs.forEach((b,i)=>{b.disabled=true;
+    if(c.ans==='none'){if(c.mix&&c.mix.includes(i))b.classList.add('is-mix')}
+    else b.classList.add(i===c.ans?'is-change':'is-pay');
+    if(pick!==null&&pick===i&&i!==c.ans)b.classList.add('picked-wrong');});
+  const nb=$('noneBtn');nb.disabled=true;
+  let ok;
+  if(replay){ok=res[cur]}else{ok=(pick===null?'none':pick)===c.ans;res[cur]=ok}
+  if(pick===null&&!replay)nb.classList.add(ok?'picked-ok':'picked-wrong');
+  if(c.ans==='none'&&replay)nb.classList.add('picked-ok');
+  const ids=[c.clue,...(c.multi||[])].filter((v,i,a)=>a.indexOf(v)===i);
+  const chips=ids.map(id=>`<span class="clue">${CLUES.find(k=>k.id===id).t}</span>`).join('');
+  const last=cur===C.length-1;
+  $('fb').className='fb '+(ok?'ok':'bad');
+  $('fb').innerHTML=`<h3>${ok?'Isso mesmo.':'Não foi dessa vez.'}</h3><div>${chips}</div><p>${c.why}</p><button class="btn solid next" id="nextBtn" type="button">${last?'Ver resultado':'Próximo caso'}</button>`;
+  $('nextBtn').addEventListener('click',()=>{if(last)showEnd();else{cur++;render();window.scrollTo({top:0,behavior:'smooth'})}});
+  renderDots();
+}
+function showEnd(){
+  const ok=res.filter(r=>r===true).length;
+  $('play').style.display='none';$('end').style.display='block';$('final').textContent=`${ok} de ${C.length}`;renderDots();
+}
+$('outs').addEventListener('click',e=>{const b=e.target.closest('button.out');if(b&&!b.disabled)reveal(+b.dataset.o,false)});
+$('noneBtn').addEventListener('click',()=>reveal(null,false));
+$('hintBtn').addEventListener('click',()=>{hintOn=!hintOn;$('hint').style.display=hintOn?'block':'none';$('hintBtn').textContent=hintOn?'Esconder dica':'Mostrar dica'});
+$('dots').addEventListener('click',e=>{const d=e.target.closest('.dot');if(d){cur=+d.dataset.i;render()}});
+$('restart').addEventListener('click',()=>{res=Array(C.length).fill(null);cur=0;render()});
+render();
+}
+</script>
+</body>
+</html>
