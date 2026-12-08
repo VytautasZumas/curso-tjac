@@ -3,106 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Criptoativos: Fundamentos Tecnológicos, Regulação e Persecução Penal · TJAC/ESJUD</title>
-<meta name="description" content="Material do curso Criptoativos: Fundamentos Tecnológicos, Regulação e Persecução Penal, oferecido pela ESJUD ao Tribunal de Justiça do Estado do Acre.">
+<title>Criptoativos · Curso TJAC</title>
+<meta name="claude:search" content="Página de abertura de um curso sobre criptoativos para o Judiciário, em estilo de lançamento de produto: fundo escuro, título grande, fotos dos dois professores em destaque e cartões para abrir os slides de cada dia e um exercício interativo. Parece a página de um evento de tecnologia.">
 <link rel="icon" href="assets/logo-esjud.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root { --navy:#193658; --paper:#F7F5F0; --card:#FCFBF8; --line:#E2DDD2; --ink:#3B4250; --gold:#A88529; --gold-light:#D9BC6A; --wine:#A01128; --muted:#6A6F78; }
-* { box-sizing: border-box; margin: 0; }
-body { background: var(--paper); color: var(--ink); font: 400 17px/1.5 Montserrat, Arial, sans-serif; }
-.strip { display: flex; height: 10px; }
-.strip i { display: block; } .strip .a { flex: 60; background: var(--navy); } .strip .b { flex: 22; background: var(--gold); } .strip .c { flex: 18; background: var(--wine); }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
-header { padding: 44px 0 40px; }
-.logos { display: flex; align-items: center; gap: 28px; margin-bottom: 44px; }
-.logos img.tjac { height: 64px; width: auto; }
-.logos img.esjud { height: 74px; width: auto; }
-.logos .sep { width: 2px; height: 70px; background: var(--line); }
-.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 1.5px; color: var(--wine); text-transform: uppercase; }
-h1 { font: 600 clamp(48px, 8vw, 88px)/1 'EB Garamond', Georgia, serif; color: var(--navy); margin-top: 12px; }
-.sub { font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; color: var(--ink); margin-top: 10px; max-width: 760px; line-height: 1.3; }
-.rule { display: flex; width: 160px; height: 6px; margin: 26px 0 28px; }
-.rule i { display: block; } .rule .a { width: 88px; background: var(--navy); } .rule .b { width: 40px; background: var(--gold); } .rule .c { width: 32px; background: var(--wine); }
-.profs { display: flex; flex-wrap: wrap; gap: 20px 48px; }
-.prof { border-left: 4px solid var(--gold); padding-left: 16px; }
-.prof b { display: block; font-size: 19px; color: var(--navy); }
-.prof span { font-size: 15px; color: var(--muted); }
-main { padding: 40px 0 56px; }
-.days { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.day { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-top: 10px solid var(--navy); border-radius: 8px; padding: 30px 32px 28px; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
-.day.d2 { border-top-color: var(--wine); }
-.day:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(25,54,88,.14); }
-.day .tag { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #7A6119; text-transform: uppercase; }
-.day h2 { font: 600 44px/1.05 'EB Garamond', Georgia, serif; color: var(--navy); margin: 6px 0 8px; }
-.day p.lead { font-size: 17px; color: var(--ink); margin-bottom: 18px; }
-.day ol { list-style: none; padding: 0; border-top: 1px solid var(--line); margin-bottom: 22px; }
-.day li { border-bottom: 1px solid var(--line); }
-.day li a { display: flex; gap: 14px; padding: 10px 2px; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.35; }
-.day li a:hover { color: var(--navy); background: #F3EFE5; }
-.day li a span { flex: 0 0 66px; white-space: nowrap; font-weight: 700; color: var(--muted); font-size: 13px; padding-top: 2px; }
-.day .go { margin-top: auto; align-self: flex-start; background: var(--navy); color: var(--paper); font-weight: 600; padding: 12px 24px; border-radius: 999px; text-decoration: none; }
-.day.d2 .go { background: var(--wine); }
-.day .go:hover { filter: brightness(1.15); }
-.lab { margin-top: 28px; display: flex; align-items: center; gap: 28px; background: var(--navy); color: var(--paper); border-left: 12px solid var(--gold); border-radius: 8px; padding: 28px 32px; text-decoration: none; }
-.lab:hover { filter: brightness(1.08); }
-.lab .t { flex: 1; }
-.lab .tag { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold-light); text-transform: uppercase; }
-.lab h3 { font: 600 34px/1.1 'EB Garamond', Georgia, serif; margin: 4px 0 6px; }
-.lab p { font-size: 16px; color: #D9DFE8; }
-.lab .go { flex: 0 0 auto; background: var(--gold); color: #fff; font-weight: 700; padding: 12px 24px; border-radius: 999px; }
-.tips { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
-.tips b { color: var(--navy); }
-footer { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 13px; color: var(--muted); }
-@media (max-width: 820px) { .days { grid-template-columns: 1fr; } .lab { flex-direction: column; align-items: flex-start; } .logos img.tjac { height: 48px; } .logos img.esjud { height: 56px; } }
+/* VOICE: lançamento de produto, sóbrio e confiante
+   IDEA: a noite de keynote: palco escuro, um título, dois apresentadores sob luz
+   PICTURE: os dois professores recortados sob um foco azul, lado a lado
+   COLOUR and TYPE: quase-preto azulado, azul ESJUD em luz, dourado só nos botões; Montserrat em pesos altos
+   LAYOUT: palco central, depois um bento de três cartões e rodapé com os logos */
+:root{--bg:#05080F;--ink:#F5F5F7;--mute:#9AA3B2;--navy:#193658;--gold:#C9A34A;--wine:#A01128;--card:#0E1625}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Montserrat,-apple-system,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);background:rgba(5,8,15,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+.nav .logos{display:flex;align-items:center;gap:14px;margin-right:auto}
+.nav img{height:26px;width:auto;filter:brightness(0) invert(1);opacity:.9}
+.nav .sep{width:1px;height:22px;background:rgba(255,255,255,.2)}
+.nav a.l{color:#D2D6DE;padding:8px 4px}.nav a.l:hover{color:#fff}
+.hero{position:relative;text-align:center;padding:clamp(56px,9vw,120px) max(5vw,16px) 0;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:38%;width:min(1100px,140vw);height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(40,86,140,.55),rgba(25,54,88,.18) 55%,transparent 75%);pointer-events:none}
+.eyebrow{position:relative;font-size:14px;font-weight:600;color:var(--gold)}
+h1{position:relative;font-weight:800;font-size:clamp(56px,11vw,148px);line-height:.95;letter-spacing:-.045em;margin-top:14px;background:linear-gradient(180deg,#fff 30%,#AEB9CC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{position:relative;font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.015em;color:#D9DEE7;margin:18px auto 0;max-width:820px;line-height:1.2}
+.cta{position:relative;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px}
+.btn.p{background:var(--gold);color:#120d02}.btn.p:hover{background:#D8B45C}
+.btn.s{color:#7FB0F0}.btn.s:hover{text-decoration:underline}
+.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,48px);max-width:1080px;margin:clamp(40px,6vw,72px) auto 0;align-items:end}
+.p-ph{position:relative;height:clamp(300px,46vw,560px);display:flex;align-items:flex-end;justify-content:center}
+.p-ph img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
+.p-ph img{-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,48px);max-width:1080px;margin:-46px auto 0;position:relative;padding-bottom:clamp(56px,8vw,110px)}
+.nm{text-align:center}
+.nm b{display:block;font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.01em}
+.nm span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2{font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.035em;text-align:center}
+h2 em{font-style:normal;color:var(--mute)}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px)}
+.tile{position:relative;display:flex;flex-direction:column;border-radius:28px;padding:clamp(26px,3.4vw,44px);overflow:hidden;min-height:440px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{transform:scale(1.012)}
+.t1{background:linear-gradient(160deg,#1E4170,#0D1D33 70%)}
+.t2{background:linear-gradient(160deg,#7E0F22,#2A0710 75%)}
+.tile .k{font-size:14px;font-weight:600;color:rgba(255,255,255,.72)}
+.tile h3{font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.04;letter-spacing:-.03em;margin:8px 0 12px}
+.tile p{color:rgba(255,255,255,.82);max-width:30em}
+.tile ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:2px}
+.tile li a{display:flex;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:rgba(255,255,255,.88)}
+.tile li a:hover{color:#fff}
+.tile li span{flex:0 0 74px;color:rgba(255,255,255,.55);font-size:13px;padding-top:1px;white-space:nowrap}
+.tile .go{margin-top:auto;align-self:flex-start;background:#fff;color:#0b1220;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px}
+.big{font-weight:800;font-size:clamp(64px,8vw,104px);line-height:.9;letter-spacing:-.05em;position:absolute;right:clamp(20px,3vw,40px);bottom:clamp(18px,2.6vw,34px);color:rgba(255,255,255,.1)}
+.lab{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center;background:#11161F;border:1px solid rgba(255,255,255,.08)}
+.lab .k{color:var(--gold)}
+.tx{font:500 14px/1.9 ui-monospace,Menlo,Consolas,monospace;background:#070B12;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px 22px;color:#C9D1DD}
+.tx .row{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(255,255,255,.08)}
+.tx .row:last-child{border:0}.tx .q{color:#0b0b0b;background:var(--gold);border-radius:6px;padding:0 8px;font-weight:700}
+.tx .h{color:var(--mute);font-size:12px}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:30px max(5vw,16px) 44px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;color:var(--mute);font-size:13px;max-width:1240px;margin:0 auto}
+footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.65}
+footer .sp{flex:1}
+@media(max-width:820px){.bento{grid-template-columns:1fr}.lab{grid-template-columns:1fr}.tile{min-height:0}.nav a.l.hide{display:none}}
+@media(max-width:600px){.names{margin-top:-30px}.nm span{font-size:12px}.p-ph{height:clamp(220px,62vw,340px)}}
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="strip"><i class="a"></i><i class="b"></i><i class="c"></i></div>
-<header class="wrap">
-  <div class="logos">
-    <img class="tjac" src="assets/logo-tjac.svg" alt="Poder Judiciário do Estado do Acre">
-    <span class="sep"></span>
-    <img class="esjud" src="assets/logo-esjud.png" alt="ESJUD, Escola do Poder Judiciário do Acre">
+<nav class="nav">
+  <span class="logos"><img src="assets/logo-tjac.svg" alt="Poder Judiciário do Estado do Acre"><span class="sep"></span><img src="assets/logo-esjud.png" alt="ESJUD"></span>
+  <a class="l" href="dia-01/">Dia 01</a><a class="l" href="dia-02/">Dia 02</a><a class="l hide" href="laboratorio-troco/">Laboratório</a>
+</nav>
+
+<section class="hero">
+  <p class="eyebrow">ESJUD · Tribunal de Justiça do Estado do Acre</p>
+  <h1>Criptoativos.</h1>
+  <p class="sub">Fundamentos tecnológicos, regulação e persecução penal. Do bloco ao processo, em dois dias.</p>
+  <div class="cta"><a class="btn p" href="dia-01/">Começar pelo Dia 01</a><a class="btn s" href="#programa">Ver o programa ›</a></div>
+  <div class="stage">
+    <div class="p-ph"><img src="assets/lister.webp" alt="Lister Caldas Braga Filho"></div>
+    <div class="p-ph"><img src="assets/vytautas.webp" alt="Vytautas F S Zumas"></div>
   </div>
-  <p class="eyebrow">Curso · ESJUD · Tribunal de Justiça do Estado do Acre</p>
-  <h1>Criptoativos</h1>
-  <p class="sub">Fundamentos Tecnológicos, Regulação e Persecução Penal</p>
-  <div class="rule"><i class="a"></i><i class="b"></i><i class="c"></i></div>
-  <div class="profs">
-    <div class="prof"><b>Lister Caldas Braga Filho</b><span>Promotor de Justiça no Estado de São Paulo</span></div>
-    <div class="prof"><b>Vytautas F S Zumas</b><span>Delegado de Polícia Civil no Estado de Goiás</span></div>
+</section>
+<div class="names">
+  <div class="nm"><b>Lister Caldas Braga Filho</b><span>Promotor de Justiça · São Paulo</span></div>
+  <div class="nm"><b>Vytautas F S Zumas</b><span>Delegado de Polícia Civil · Goiás</span></div>
+</div>
+
+<section class="band" id="programa">
+  <h2 class="rv">Dois dias. <em>Da tecnologia ao processo.</em></h2>
+  <div class="bento">
+    <div class="tile t1 rv">
+      <span class="big">%%N1%%</span>
+      <span class="k">Dia 01 · %%N1%% slides</span>
+      <h3>Entendendo a tecnologia</h3>
+      <p>Dinheiro como registro, blockchain sem matemática, chaves, carteiras, exchanges, stablecoins e DeFi.</p>
+      <ul>%%S1%%</ul>
+      <a class="go" href="dia-01/">Abrir os slides</a>
+    </div>
+    <div class="tile t2 rv">
+      <span class="big">%%N2%%</span>
+      <span class="k">Dia 02 · %%N2%% slides</span>
+      <h3>Direito e investigação</h3>
+      <p>Lei 14.478/2022, regulação do Banco Central, criptolavagem, crimes, rastreio, diligências e o caso Kirvem.</p>
+      <ul>%%S2%%</ul>
+      <a class="go" href="dia-02/">Abrir os slides</a>
+    </div>
+    <a class="tile lab rv" href="laboratorio-troco/">
+      <div>
+        <span class="k">Exercício interativo · Dia 01</span>
+        <h3>Laboratório do troco</h3>
+        <p>Dez transações de bitcoin no formato de um explorador de blocos. Você aponta qual saída é o troco e recebe a resposta com a justificativa.</p>
+        <span class="go" style="margin-top:24px;display:inline-flex">Fazer o exercício</span>
+      </div>
+      <div class="tx" aria-hidden="true">
+        <div class="h">Transação · 2 entradas → 2 saídas</div>
+        <div class="row"><span>bc1q…7c9d</span><span>0,6 BTC</span></div>
+        <div class="row"><span>bc1q…41fa</span><span>0,5 BTC</span></div>
+        <div class="row"><span>bc1q…e02b</span><span>0,8 BTC</span></div>
+        <div class="row"><span>bc1q…44kx</span><span><span class="q">troco?</span> 0,29 BTC</span></div>
+      </div>
+    </a>
   </div>
-</header>
-<main class="wrap">
-  <div class="days">
-    <div class="day">
-      <p class="tag">Dia 01 · %%N1%% slides</p>
-      <h2>Entendendo a tecnologia</h2>
-      <p class="lead">Do dinheiro como registro à blockchain, chaves, carteiras, exchanges, stablecoins e DeFi.</p>
-      <ol>%%S1%%</ol>
-      <a class="go" href="dia-01/">Abrir os slides do Dia 01 →</a>
-    </div>
-    <div class="day d2">
-      <p class="tag">Dia 02 · %%N2%% slides</p>
-      <h2>Direito e investigação</h2>
-      <p class="lead">Lei 14.478/2022 e regulação, criptolavagem, crimes, rastreio, diligências, custódia e o caso Kirvem.</p>
-      <ol>%%S2%%</ol>
-      <a class="go" href="dia-02/">Abrir os slides do Dia 02 →</a>
-    </div>
-  </div>
-  <a class="lab" href="laboratorio-troco/">
-    <div class="t">
-      <p class="tag">Exercício interativo · Dia 01</p>
-      <h3>Laboratório do troco</h3>
-      <p>Dez transações de bitcoin no formato de um explorador de blocos: aponte qual saída é o troco e veja a resposta com a justificativa.</p>
-    </div>
-    <span class="go">Fazer o exercício →</span>
-  </a>
-  <p class="tips"><b>Nos slides:</b> setas do teclado, espaço ou clique avançam · <b>F</b> tela cheia · <b>N</b> notas · os vídeos começam no clique.</p>
-</main>
-<footer class="wrap">Material de apoio do curso. ESJUD · Escola do Poder Judiciário do Acre.</footer>
+</section>
+
+<footer>
+  <img src="assets/logo-tjac.svg" alt="Poder Judiciário do Estado do Acre"><img src="assets/logo-esjud.png" alt="ESJUD">
+  <span class="sp"></span>
+  <span>Nos slides: setas ou clique avançam · F tela cheia · N notas</span>
+</footer>
+<script>
+{
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
 </body>
 </html>
