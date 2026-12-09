@@ -160,3 +160,43 @@ section { counter-increment: page; }
 .gap-box .g1 { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 600; color: var(--navy); }
 .gap-box .g2 { font-size: 30px; color: var(--muted); }
 .span-last > :last-child { grid-column: 1 / -1; }
+
+/* ===== Tema A: Keynote escuro ===== */
+:root{--paper:#F5F5F7;--card:#14171F;--line:#2A2F3A;--ink:#C9D1DD;--muted:#9AA3B2;--navy:#1E3352;--gold:#C9A34A;--gold-light:#D9BC6A;--wine:#A01128;--soft-dark:#6B7280}
+section{background-color:#000}
+.light,.dark,.accent{background:#000;color:#C9D1DD}
+.accent{background:linear-gradient(160deg,#7E0F22,#2A0710)}
+.title{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.02;background:linear-gradient(180deg,#fff 35%,#9AA6BB);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.eyebrow,.dark .eyebrow-dark{color:#D9BC6A}
+.lead{color:#D9DEE7}
+.card .card-title,.tile .tile-title,.stat .stat-num,.step .step-title,.quote,.vf-row .vf-q,.hashbox .hash-in,.hashbox .hash-out,.hx-in,.hx-out .h,.hx-static .n{color:#F5F5F7}
+.card .card-text,.tile .tile-text,.stat .stat-label,.step .step-text,.points,.points li,.tbl{color:#C9D1DD}
+.card .card-foot,.tile .tile-tag{color:#F0566E}
+.card .card-eyebrow{color:#D9BC6A}
+.stat .stat-num,.card .card-title,.quote{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.03em}
+.band{background:#14171F;border-left:0;border-radius:24px;color:#F5F5F7}
+.card,.tile,.stat,.hashbox,.vf-row,.hx-out,.hx-static{background:#14171F;border-color:#2A2F3A;border-radius:24px}
+.card.t-navy,.card.t-gold,.card.t-wine,.stat{border-top-width:0}
+.tile.on-gold,.tile.on-navy,.tile.on-wine{border-left-width:0}
+.rule{display:none}
+.foot .foot-text,.foot .foot-src,.dark .foot .foot-text,.accent .foot .foot-text{color:#6B7280}
+.hx-in{background:#14171F;border-color:#6F8BB3}.hx-in .hot{color:#F0566E}
+.hx-box{background:#1E3352}
+.hx-label,.hashbox .hash-label,.small{color:#9AA3B2}
+.hx-static .h{color:#9AA3B2}
+.step{background:#14171F;border-color:#6F8BB3;border-radius:20px}
+.step.hot{background:#2E1118;border-color:#F0566E}.step.gold{background:#2A2412;border-color:#D9BC6A}
+.code{background:#1C2230;color:#F5F5F7}
+.q{background:#14171F;color:#F5F5F7;font-family:Montserrat,sans-serif;font-weight:700}
+.tbl-head{background:#1E3352}
+/* Tema A: ajustes finais */
+[style*="EB Garamond"]{font-family:Montserrat,sans-serif !important;font-weight:800 !important;letter-spacing:-.035em}
+.lawtext{color:#D9DEE7;background:#14171F;border-color:#2A2F3A;border-left-color:#D9BC6A;border-radius:24px}
+.lawtext .art{color:#F0566E}
+.gap-box .g1{font-family:Montserrat,sans-serif;font-weight:800;color:#F5F5F7}
+.cmp .cq{color:#F5F5F7}
+.cmp .ch{background:#2A2F3A;color:#F5F5F7}
+.cmp .ch.ch-crypto{background:#1E3352}
+.cmp .cc{background:#14171F;border-color:#2A2F3A}
+.cmp .cc.c-crypto{background:#2A2412;color:#F5F5F7}
+.cmp-note b{color:#F0566E}
