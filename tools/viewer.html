@@ -10,11 +10,11 @@
 %%FONTS%%
 <style>
 /* ---- Base do visualizador (equivale ao do editor de slides) ---- */
-html, body { margin: 0; height: 100%; background: #0E1E33; overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 /* #view prende o palco de 1920 px: sem ele o celular alarga a página e mostra só um pedaço do slide */
 #view { position: fixed; inset: 0; overflow: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #stage * { margin: 0 }
-#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font: 32px/1.2 sans-serif; background: #F7F5F0; box-shadow: 0 0 60px rgba(0,0,0,.45); }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font: 32px/1.2 sans-serif; background: #000; }
 #stage > section { position: absolute; inset: 0; width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; isolation: isolate; }
 #stage > section:not(.active) { display: none !important; }
 #stage > section.active[data-transition] { animation: v-fade 350ms ease both; }
