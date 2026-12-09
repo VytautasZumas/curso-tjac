@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Criptoativos — TJAC · Dia 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,9 +12,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <style>
 /* ---- Base do visualizador (equivale ao do editor de slides) ---- */
-html, body { margin: 0; height: 100%; background: #0E1E33; overflow: hidden; }
+html, body { margin: 0; height: 100%; background: #0E1E33; overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* #view prende o palco de 1920 px: sem ele o celular alarga a página e mostra só um pedaço do slide */
+#view { position: fixed; inset: 0; overflow: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #stage * { margin: 0 }
-#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; font: 32px/1.2 sans-serif; background: #F7F5F0; box-shadow: 0 0 60px rgba(0,0,0,.45); }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font: 32px/1.2 sans-serif; background: #F7F5F0; box-shadow: 0 0 60px rgba(0,0,0,.45); }
 #stage > section { position: absolute; inset: 0; width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; isolation: isolate; }
 #stage > section:not(.active) { display: none !important; }
 #stage > section.active[data-transition] { animation: v-fade 350ms ease both; }
@@ -52,6 +55,24 @@ body.notes #notes { display: block; }
 #help { position: fixed; top: 16px; right: 16px; background: rgba(8,18,32,.9); color: #F7F5F0; font: 500 14px/1.6 Montserrat, Arial, sans-serif; padding: 14px 18px; border-radius: 8px; display: none; z-index: 12; }
 body.help #help { display: block; }
 #help b { color: #D9BC6A; }
+:focus-visible { outline: 3px solid #D9BC6A; outline-offset: 2px; }
+
+/* ---- Celular e tablet (toque) ---- */
+#rot { display: none; }
+body.touch #bar { opacity: 1; background: rgba(8,18,32,.94); gap: 8px; padding: 6px max(10px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); font-size: 15px; }
+body.touch #bar button, body.touch #bar a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 10px; }
+body.touch #bHelp, body.nofs #bFull { display: none !important; }
+body.touch #bar { white-space: nowrap; }
+body.touch.port #bFull .lb { display: none; }
+body.touch #count { min-width: 64px; }
+body.touch #notes { font-size: 15px; bottom: calc(68px + env(safe-area-inset-bottom)); max-height: 40vh; }
+body.touch.port #rot { display: flex; align-items: center; gap: 10px; position: fixed; left: 50%; transform: translateX(-50%); top: calc(18px + env(safe-area-inset-top)); white-space: nowrap; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.1); color: #F7F5F0; font: 600 14px/1.2 Montserrat, Arial, sans-serif; z-index: 9; pointer-events: none; }
+body.touch.port #rot::before { content: '⟳'; font-size: 20px; color: #D9BC6A; }
+body.touch.land #bar { left: auto; top: 0; width: calc(72px + env(safe-area-inset-right)); flex-direction: column; justify-content: center; padding: max(8px, env(safe-area-inset-top)) env(safe-area-inset-right) max(8px, env(safe-area-inset-bottom)) 0; font-size: 13px; }
+body.touch.land #bar .sp, body.touch.land #bar .lb { display: none; }
+body.touch.land #bar button, body.touch.land #bar a { width: 56px; padding: 0; }
+body.touch.land #count { min-width: 0; font-size: 12px; }
+body.touch.land #notes { right: calc(88px + env(safe-area-inset-right)); bottom: 12px; max-height: 60vh; }
 </style>
 <style>
 /* ---- deck.css do curso ---- */
@@ -221,6 +242,7 @@ section { counter-increment: page; }
 </style>
 </head>
 <body class="ui">
+<div id="view">
 <div id="stage">
 <section id="capa" data-transition="fade" style="background:#F7F5F0;padding:128px">
 <div style="position:absolute;left:1240px;top:0px;width:680px;height:1080px;background:#193658"></div>
@@ -430,22 +452,28 @@ section { counter-increment: page; }
 <aside>Agradecer à ESJUD e à turma. Abrir para perguntas finais.</aside>
 </section>
 </div>
+</div>
+<div id="rot">Gire o celular para ver os slides maiores</div>
 <div id="notes"></div>
 <div id="help"><b>→ / espaço / clique</b> avança · <b>←</b> volta<br><b>F</b> tela cheia · <b>N</b> notas do professor<br><b>Home / End</b> primeiro / último slide</div>
 <div id="prog"></div>
 <div id="bar">
-  <a href="../" title="Página inicial do curso">⌂ Início</a>
-  <button id="bPrev" title="Anterior (←)">◀</button>
+  <a href="../" title="Página inicial do curso" aria-label="Início">⌂<span class="lb">&nbsp;Início</span></a>
+  <button id="bPrev" title="Anterior (←)" aria-label="Slide anterior">◀</button>
   <span id="count"></span>
-  <button id="bNext" title="Próximo (→)">▶</button>
+  <button id="bNext" title="Próximo (→)" aria-label="Próximo slide">▶</button>
   <span class="sp"></span>
   <button id="bNotes" title="Notas do professor (N)">Notas</button>
   <button id="bHelp" title="Atalhos">?</button>
-  <button id="bFull" title="Tela cheia (F)">⛶ Tela cheia</button>
+  <button id="bFull" title="Tela cheia (F)" aria-label="Tela cheia">⛶<span class="lb">&nbsp;Tela cheia</span></button>
 </div>
 <script>
 (function () {
-  var stage = document.getElementById('stage');
+  var stage = document.getElementById('stage'), view = document.getElementById('view'), bar = document.getElementById('bar');
+  var de = document.documentElement;
+  var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (touch) document.body.classList.add('touch');
+  if (!(de.requestFullscreen || de.webkitRequestFullscreen)) document.body.classList.add('nofs');
   var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
   var idx = 0, step = 0;
 
@@ -551,16 +579,32 @@ section { counter-increment: page; }
   function next() { if (step < steps[idx].length) { step++; applyStep(); } else if (idx < slides.length - 1) show(idx + 1); }
   function prev() { if (step > 0) { step--; applyStep(); } else if (idx > 0) show(idx - 1, true); }
 
+  // Encaixa o slide na área livre: no toque, a barra fica embaixo (retrato) ou à direita (paisagem)
   function fit() {
-    var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
-    stage.style.transformOrigin = 'center center';
+    var port = window.innerHeight > window.innerWidth;
+    document.body.classList.toggle('port', port);
+    document.body.classList.toggle('land', !port);
+    var cs = getComputedStyle(view);
+    var pl = parseFloat(cs.paddingLeft), pt = parseFloat(cs.paddingTop);
+    var w = view.clientWidth - pl - parseFloat(cs.paddingRight);
+    var h = view.clientHeight - pt - parseFloat(cs.paddingBottom);
+    if (touch) {
+      if (port) h = view.clientHeight - pt - bar.offsetHeight;
+      else w = view.clientWidth - pl - bar.offsetWidth;
+    }
+    var k = Math.min(w / 1920, h / 1080);
+    var x = pl + (w - 1920 * k) / 2, y = pt + (h - 1080 * k) / 2;
+    stage.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + k + ')';
   }
-  window.addEventListener('resize', function () { fit(); stage.querySelectorAll('section.active video').forEach(function (v) { v._place && v._place(); }); }); fit();
+  function refit() { fit(); stage.querySelectorAll('section.active video').forEach(function (v) { v._place && v._place(); }); }
+  window.addEventListener('resize', refit);
+  window.addEventListener('orientationchange', function () { setTimeout(refit, 250); });
+  fit();
 
   function full() {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
-    else document.exitFullscreen && document.exitFullscreen();
+    if (document.body.classList.contains("nofs")) return;
+    if (!(document.fullscreenElement || document.webkitFullscreenElement)) (de.requestFullscreen || de.webkitRequestFullscreen).call(de);
+    else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
   }
   document.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -573,7 +617,7 @@ section { counter-increment: page; }
     else if (k === 'n' || k === 'N') document.body.classList.toggle('notes');
     else if (k === '?') document.body.classList.toggle('help');
   });
-  stage.addEventListener('click', function (e) {
+  view.addEventListener('click', function (e) {
     var r = stage.getBoundingClientRect();
     if (e.clientX < r.left + r.width / 4) prev(); else next();
   });
