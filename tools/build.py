@@ -11,6 +11,7 @@ import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAB_URL = "../laboratorio-troco/"
+ASIDE = re.compile(r"\s*<aside\b.*?</aside>", re.S | re.I)
 OLD_LAB = re.compile(r"https://claude\.ai/artifact/Ro4SXcd1AB1qTZv49hWW1E")
 
 
@@ -32,7 +33,13 @@ def build(day):
 
     slides = []
     for sid in deck["order"]:
-        s = open(os.path.join(src, "slides", sid + ".html"), encoding="utf-8").read()
+        path = os.path.join(src, "slides", sid + ".html")
+        s = open(path, encoding="utf-8").read()
+        # As notas do professor não vão para o site (nem para o fonte público)
+        clean = ASIDE.sub("", s)
+        if clean != s:
+            open(path, "w", encoding="utf-8").write(clean)
+            s = clean
         s = re.sub(r"/_blob/([0-9a-f]+)", blob, s)
         if sid == "troco-lab" or "Ro4SXcd1AB1qTZv49hWW1E" in s:
             s = OLD_LAB.sub(LAB_URL, s)

@@ -14,7 +14,7 @@ Site: https://vytautaszumas.github.io/curso-tjac/
 
 ## Como apresentar
 
-Setas do teclado, espaço ou clique avançam (clique no quarto esquerdo volta). **F** tela cheia, **N** notas do professor, **Home/End** primeiro e último slide. O endereço `dia-01/#70` abre direto no slide 70. Os vídeos começam no clique.
+Setas do teclado, espaço ou clique avançam (clique no quarto esquerdo volta). **F** tela cheia, **Home/End** primeiro e último slide. O endereço `dia-01/#70` abre direto no slide 70. Os vídeos começam no clique.
 
 ## Como atualizar
 

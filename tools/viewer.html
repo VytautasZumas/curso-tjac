@@ -48,8 +48,6 @@ body.ui #bar, #bar:hover { opacity: 1; }
 #bar .sp { flex: 1; }
 #count { min-width: 80px; text-align: center; }
 #prog { position: fixed; left: 0; bottom: 0; height: 4px; background: #A88529; z-index: 11; transition: width .25s; }
-#notes { position: fixed; left: 16px; right: 16px; bottom: 64px; max-height: 30vh; overflow: auto; background: rgba(247,245,240,.97); color: #193658; border-left: 8px solid #A88529; border-radius: 6px; padding: 14px 18px; font: 500 17px/1.45 Montserrat, Arial, sans-serif; display: none; z-index: 12; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
-body.notes #notes { display: block; }
 #help { position: fixed; top: 16px; right: 16px; background: rgba(8,18,32,.9); color: #F7F5F0; font: 500 14px/1.6 Montserrat, Arial, sans-serif; padding: 14px 18px; border-radius: 8px; display: none; z-index: 12; }
 body.help #help { display: block; }
 #help b { color: #D9BC6A; }
@@ -63,14 +61,12 @@ body.touch #bHelp, body.nofs #bFull { display: none !important; }
 body.touch #bar { white-space: nowrap; }
 body.touch.port #bFull .lb { display: none; }
 body.touch #count { min-width: 64px; }
-body.touch #notes { font-size: 15px; bottom: calc(68px + env(safe-area-inset-bottom)); max-height: 40vh; }
 body.touch.port #rot { display: flex; align-items: center; gap: 10px; position: fixed; left: 50%; transform: translateX(-50%); top: calc(18px + env(safe-area-inset-top)); white-space: nowrap; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.1); color: #F7F5F0; font: 600 14px/1.2 Montserrat, Arial, sans-serif; z-index: 9; pointer-events: none; }
 body.touch.port #rot::before { content: '⟳'; font-size: 20px; color: #D9BC6A; }
 body.touch.land #bar { left: auto; top: 0; width: calc(72px + env(safe-area-inset-right)); flex-direction: column; justify-content: center; padding: max(8px, env(safe-area-inset-top)) env(safe-area-inset-right) max(8px, env(safe-area-inset-bottom)) 0; font-size: 13px; }
 body.touch.land #bar .sp, body.touch.land #bar .lb { display: none; }
 body.touch.land #bar button, body.touch.land #bar a { width: 56px; padding: 0; }
 body.touch.land #count { min-width: 0; font-size: 12px; }
-body.touch.land #notes { right: calc(88px + env(safe-area-inset-right)); bottom: 12px; max-height: 60vh; }
 </style>
 <style>
 /* ---- deck.css do curso ---- */
@@ -84,8 +80,7 @@ body.touch.land #notes { right: calc(88px + env(safe-area-inset-right)); bottom:
 </div>
 </div>
 <div id="rot">Gire o celular para ver os slides maiores</div>
-<div id="notes"></div>
-<div id="help"><b>→ / espaço / clique</b> avança · <b>←</b> volta<br><b>F</b> tela cheia · <b>N</b> notas do professor<br><b>Home / End</b> primeiro / último slide</div>
+<div id="help"><b>→ / espaço / clique</b> avança · <b>←</b> volta<br><b>F</b> tela cheia<br><b>Home / End</b> primeiro / último slide</div>
 <div id="prog"></div>
 <div id="bar">
   <a href="../" title="Página inicial do curso" aria-label="Início">⌂<span class="lb">&nbsp;Início</span></a>
@@ -93,7 +88,6 @@ body.touch.land #notes { right: calc(88px + env(safe-area-inset-right)); bottom:
   <span id="count"></span>
   <button id="bNext" title="Próximo (→)" aria-label="Próximo slide">▶</button>
   <span class="sp"></span>
-  <button id="bNotes" title="Notas do professor (N)">Notas</button>
   <button id="bHelp" title="Atalhos">?</button>
   <button id="bFull" title="Tela cheia (F)" aria-label="Tela cheia">⛶<span class="lb">&nbsp;Tela cheia</span></button>
 </div>
@@ -200,8 +194,6 @@ body.touch.land #notes { right: calc(88px + env(safe-area-inset-right)); bottom:
       if (svg.setCurrentTime) { try { svg.setCurrentTime(0); svg.unpauseAnimations(); } catch (e) {} }
     });
     s.querySelectorAll('video').forEach(function (v) { if (v._place) v._place(); });
-    var aside = s.querySelector('aside');
-    document.getElementById('notes').textContent = aside ? aside.textContent.trim() : '(sem notas neste slide)';
     document.getElementById('count').textContent = (n + 1) + ' / ' + slides.length;
     document.getElementById('prog').style.width = ((n + 1) / slides.length * 100) + '%';
     if (location.hash !== '#' + (n + 1)) history.replaceState(null, '', '#' + (n + 1));
@@ -244,7 +236,6 @@ body.touch.land #notes { right: calc(88px + env(safe-area-inset-right)); bottom:
     else if (k === 'Home') show(0);
     else if (k === 'End') show(slides.length - 1, true);
     else if (k === 'f' || k === 'F') full();
-    else if (k === 'n' || k === 'N') document.body.classList.toggle('notes');
     else if (k === '?') document.body.classList.toggle('help');
   });
   view.addEventListener('click', function (e) {
@@ -261,7 +252,6 @@ body.touch.land #notes { right: calc(88px + env(safe-area-inset-right)); bottom:
   document.getElementById('bPrev').onclick = prev;
   document.getElementById('bNext').onclick = next;
   document.getElementById('bFull').onclick = full;
-  document.getElementById('bNotes').onclick = function () { document.body.classList.toggle('notes'); };
   document.getElementById('bHelp').onclick = function () { document.body.classList.toggle('help'); };
   var hideT;
   document.addEventListener('mousemove', function () { document.body.classList.add('ui'); clearTimeout(hideT); hideT = setTimeout(function () { document.body.classList.remove('ui'); }, 2500); });
