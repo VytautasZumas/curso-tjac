@@ -102,12 +102,28 @@ footer .sp{flex:1}
   .bento::after{right:-20%;top:auto;bottom:2%;width:110%;height:44%}}
 @media(prefers-reduced-transparency:reduce){.tile.t1,.tile.t2{background:#1E2128;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tile.t1,.tile.t2{background:#1E2128}}
+/* Download do PDF (13/12/2026): mesmo vidro grafite, botão dourado */
+.tile.dl{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:24px 40px;flex-wrap:wrap;
+  background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.035) 42%,rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.05);backdrop-filter:blur(28px) saturate(190%) brightness(1.05);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 30px 60px -20px rgba(0,0,0,.6)}
+.tile.dl .dl-tx{flex:1 1 380px}
+.tile.dl .k{color:var(--gold)}
+.tile.dl h3{margin-bottom:8px}
+.dl-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--gold);color:#120d02;font-weight:700;font-size:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px -8px rgba(201,163,74,.55)}
+.dl-btn:hover{background:#D8B45C}
+.dl-btn span{font-weight:600;font-size:13px;opacity:.75}
+.dl-btn::before{content:"";width:18px;height:18px;flex:0 0 18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0l-5-5m5 5l5-5M4 20h16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0l-5-5m5 5l5-5M4 20h16'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:600px){.tile.dl{flex-direction:column;align-items:stretch}.tile.dl .dl-tx{flex:0 0 auto}.dl-btn{justify-content:center}}
+@media(prefers-reduced-transparency:reduce){.tile.dl{background:#1E2128;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tile.dl{background:#1E2128}}
 </style>
 </head>
 <body>
 <nav class="nav">
   <span class="logos"><img src="assets/logo-tjac.svg" alt="Poder Judiciário do Estado do Acre"><span class="sep"></span><img src="assets/logo-esjud.png" alt="ESJUD"></span>
-  <a class="l" href="dia-01/">Dia 01</a><a class="l" href="dia-02/">Dia 02</a>
+  <a class="l" href="dia-01/">Dia 01</a><a class="l" href="dia-02/">Dia 02</a><a class="l hide" href="pdf/criptoativos-tjac-dias-1-e-2.pdf" download>PDF</a>
 </nav>
 
 <section class="hero">
@@ -143,6 +159,14 @@ footer .sp{flex:1}
       <p>Lei 14.478/2022, regulação do Banco Central, criptolavagem, crimes, rastreio, diligências e o caso Kirvem.</p>
       <ul><li><a href="dia-02/#11"><span>slide 11</span>Bloco 1: Lei 14.478/2022, regulação do BC, PLD, tributação e repercussões penais</a></li><li><a href="dia-02/#46"><span>slide 46</span>Criptolavagem e compliance: técnicas, GAFI (julho/2026), deveres e omissão</a></li><li><a href="dia-02/#58"><span>slide 58</span>Bloco 2: tipologias, competência, análise de blockchain, diligências, custódia e destinação</a></li><li><a href="dia-02/#93"><span>slide 93</span>Exercício rápido: do golpe ao congelamento</a></li><li><a href="dia-02/#97"><span>slide 97</span>Estudo de caso: Operação Kirvem e encerramento</a></li></ul>
       <a class="go" href="dia-02/">Abrir os slides</a>
+    </div>
+    <div class="tile dl rv">
+      <div class="dl-tx">
+        <span class="k">Material completo · PDF</span>
+        <h3>Os dois dias em um só arquivo</h3>
+        <p>Dia 01 seguido do Dia 02, 248 slides em alta resolução, para estudar sem internet ou imprimir.</p>
+      </div>
+      <a class="dl-btn" href="pdf/criptoativos-tjac-dias-1-e-2.pdf" download>Baixar o PDF<span>26 MB</span></a>
     </div>
   </div>
 </section>

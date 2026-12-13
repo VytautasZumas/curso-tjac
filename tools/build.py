@@ -11,6 +11,7 @@ import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAB_URL = "../laboratorio-troco/"
+PDF_PATH = "pdf/criptoativos-tjac-dias-1-e-2.pdf"  # gerado por tools/pdf/ (ver README)
 ASIDE = re.compile(r"\s*<aside\b.*?</aside>", re.S | re.I)
 OLD_LAB = re.compile(r"https://claude\.ai/artifact/Ro4SXcd1AB1qTZv49hWW1E")
 
@@ -73,6 +74,12 @@ def build_home():
             secs = [(i, d.replace("Módulo 3:", "Bloco 1:").replace("Módulo 4:", "Bloco 2:")) for i, d in secs]
         items = "".join(f'<li><a href="{day}/#{i}"><span>slide {i}</span>{html.escape(d)}</a></li>' for i, d in secs)
         page = page.replace("%%N" + n + "%%", str(len(order))).replace("%%S" + n + "%%", items)
+    total = 0
+    for day in ("dia-01", "dia-02"):
+        total += len(json.load(open(os.path.join(ROOT, "src", day, "deck.json"), encoding="utf-8"))["order"])
+    pdf = os.path.join(ROOT, PDF_PATH)
+    mb = f"{os.path.getsize(pdf) / 1e6:.0f} MB".replace(".", ",") if os.path.exists(pdf) else ""
+    page = page.replace("%%PDF%%", PDF_PATH).replace("%%NT%%", str(total)).replace("%%PDFMB%%", mb)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
     print("index.html")
 

@@ -25,3 +25,15 @@ Os slides são editados nos artefatos do Claude. Para trazer uma versão nova:
 3. Rodar `python3 tools/build.py`, que remonta `dia-01/index.html`, `dia-02/index.html` e a página de abertura.
 
 O visualizador fica em `tools/viewer.html` e a página de abertura em `tools/home.html`.
+
+## PDF para download
+
+`pdf/criptoativos-tjac-dias-1-e-2.pdf` traz o Dia 1 seguido do Dia 2, um slide por página (16:9), no estado final de cada slide e sem notas do professor. Para gerar de novo depois de mudar um deck (requer `pip install playwright img2pdf pypdf` e o Chrome):
+
+```
+python3 tools/build.py
+python3 tools/pdf/render.py dia-01 /tmp/pdf/d1
+python3 tools/pdf/render.py dia-02 /tmp/pdf/d2
+python3 tools/pdf/montar.py 85 pdf/criptoativos-tjac-dias-1-e-2.pdf /tmp/pdf/d1 /tmp/pdf/d2
+python3 tools/build.py   # atualiza o tamanho mostrado na abertura
+```
