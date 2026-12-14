@@ -3,7 +3,7 @@
 Material do curso oferecido pela ESJUD ao Tribunal de Justiça do Estado do Acre.
 Professores: Lister Caldas Braga Filho (Promotor de Justiça, SP) e Vytautas F S Zumas (Delegado de Polícia Civil, GO).
 
-Site: https://vytautaszumas.github.io/curso-tjac/
+Site: https://cursotjac.vercel.app (publicado pelo Vercel a cada push; o GitHub Pages ficou travado em dez/2026)
 
 | Página | Conteúdo |
 |---|---|
